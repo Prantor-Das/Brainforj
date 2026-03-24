@@ -1,98 +1,49 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from 'react';
+import { View } from 'react-native';
+import { ScreenContainer } from '../../components/layout/ScreenContainer';
+import { Header } from '../../components/layout/Header';
+import { ThemedView } from '../../components/ui/ThemedView';
+import { ThemedText } from '../../components/ui/ThemedText';
+import { Surface } from '../../components/ui/Surface';
+import { Badge } from '../../components/ui/Badge';
+import { SectionHeader } from '../../components/layout/SectionHeader';
+import { PressableRow } from '../../components/ui/PressableRow';
+import { Feather } from '@expo/vector-icons';
+import { colors } from '../../theme';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
-
-export default function HomeScreen() {
+export default function DashboardScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <ThemedView useSafeArea style={{ flex: 1 }}>
+      <Header title="Dashboard" showBack={false} />
+      <ScreenContainer scrollable>
+        <View style={{ padding: 16, gap: 24 }}>
+          <Surface variant="elevated">
+            <ThemedText variant="h3" style={{ marginBottom: 8 }}>Welcome back</ThemedText>
+            <ThemedText variant="body" style={{ color: colors.textSecondary }}>
+              Ready to crush some coding interviews?
+            </ThemedText>
+            <Badge label="PRO" color="primary" style={{ marginTop: 16 }} />
+          </Surface>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+          <View>
+            <SectionHeader title="Recent Activity" actionLabel="See all" onAction={() => {}} />
+            <View style={{ gap: 8 }}>
+              <PressableRow
+                title="Two Sum"
+                subtitle="Completed • Easy"
+                leftIcon={<Feather name="check-circle" size={20} color={colors.success} />}
+                onPress={() => {}}
+              />
+              <PressableRow
+                title="LRU Cache"
+                subtitle="In Progress • Medium"
+                leftIcon={<Feather name="code" size={20} color={colors.warning} />}
+                onPress={() => {}}
+              />
+            </View>
+          </View>
+        </View>
+      </ScreenContainer>
+    </ThemedView>
   );
 }
-
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
